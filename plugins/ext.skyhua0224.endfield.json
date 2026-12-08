@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "ext.skyhua0224.endfield",
+  "displayName": {
+    "zh": "明日方舟：终末地",
+    "en": "Arknights: Endfield"
+  },
+  "summary": {
+    "zh": "为《明日方舟：终末地》提供启动支持、触控界面保持、帧率解锁，以及触控缩放与安全边距调节。",
+    "en": "Launch support, touch UI persistence, frame rate unlock, and touch UI scale/safe-area tuning for Arknights: Endfield."
+  },
+  "author": "skyhua0224",
+  "repo": "https://github.com/skyhua0224/endfiled-sparxie",
+  "homepage": "https://github.com/skyhua0224/endfiled-sparxie",
+  "license": "MIT (draft)",
+  "abiMajor": 1,
+  "abiMinor": 1,
+  "caps": [
+    "createsProcess",
+    "injects",
+    "needsArgs",
+    "hotParams",
+    "disableTouchUi"
+  ],
+  "iconUrl": "https://cdn.jsdelivr.net/gh/skyhua0224/endfiled-sparxie@v0.1.1/icon.ico",
+  "privacyNote": {
+    "zh": "背景图从鹰角启动器公开接口获取；启动时会向游戏进程注入运行库并在游戏目录创建临时文件，可能违反游戏用户协议。",
+    "en": "Background art is fetched from Hypergryph's public launcher API. At launch, the plugin injects a runtime into the game process and creates temporary files in the game directory, which may violate the game's Terms of Service."
+  },
+  "latest": {
+    "version": "0.1.1",
+    "publishedAt": "2026-11-28T02:38:54Z",
+    "releaseUrl": "https://github.com/skyhua0224/endfiled-sparxie/releases/tag/v0.1.1",
+    "downloadUrl": "https://github.com/skyhua0224/endfiled-sparxie/releases/download/v0.1.1/ext.skyhua0224.endfield-0.1.1.zip",
+    "sizeBytes": 545220,
+    "zipSha256": "4a551b5794def0e4fc1ba92a35e68688095696cc42b046ca4495e2afc34ad118",
+    "dllSha256": "423a62ab1b457cb056f586b97d6148eb74fce50f1f6874d823d078a8886ed6e9",
+    "manifestSha256": "22cdf297fa1abe3ffcab12e4d704dffd1e4cfb9613d3c77b795658e66522863d"
+  }
+}

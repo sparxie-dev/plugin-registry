@@ -1,0 +1,14 @@
+{
+  "name": "sparxie-plugin-registry",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "validate:remote": "node scripts/validate.mjs --verify-remote",
+    "build": "node scripts/build-index.mjs",
+    "check": "node scripts/validate.mjs && node scripts/build-index.mjs --check"
+  }
+}
