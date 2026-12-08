@@ -259,7 +259,7 @@ async function fetchChecked(url, options = {}) {
     headers: { "user-agent": USER_AGENT, ...headers },
   });
   if (!isAllowedHttpsUrl(response.url)) {
-    response.body?.cancel();
+    await response.body?.cancel().catch(() => {});
     throw new Error(`redirected to disallowed URL: ${response.url}`);
   }
   return response;
@@ -269,10 +269,10 @@ async function checkReachable(url, label, errors) {
   try {
     let res = await fetchChecked(url, { method: "HEAD" });
     if (res.status === 405) {
-      res.body?.cancel();
+      await res.body?.cancel().catch(() => {});
       res = await fetchChecked(url, { method: "GET", headers: { range: "bytes=0-0" } });
     }
-    res.body?.cancel();
+    await res.body?.cancel().catch(() => {});
     if (!res.ok) {
       errors.push(`${label} returned HTTP ${res.status}`);
     }
@@ -296,7 +296,7 @@ async function verifyRemote(entry) {
   try {
     const res = await fetchChecked(sumsUrl);
     if (!res.ok) {
-      res.body?.cancel();
+      await res.body?.cancel().catch(() => {});
       errors.push(`checksum file (${sumsUrl}) returned HTTP ${res.status}`);
     } else {
       const sums = parseSha256File(await res.text());
@@ -322,7 +322,7 @@ async function verifyRemote(entry) {
   try {
     const res = await fetchChecked(latest.downloadUrl);
     if (!res.ok || !res.body) {
-      res.body?.cancel();
+      await res.body?.cancel().catch(() => {});
       errors.push(`latest.downloadUrl returned HTTP ${res.status}`);
     } else {
       const hash = createHash("sha256");
@@ -330,7 +330,7 @@ async function verifyRemote(entry) {
       for await (const chunk of res.body) {
         total += chunk.length;
         if (total > MAX_PACKAGE_BYTES) {
-          res.body.cancel();
+          // Returning from for-await releases the reader lock and cancels the stream.
           errors.push(`latest.downloadUrl exceeds ${MAX_PACKAGE_BYTES} bytes`);
           return errors;
         }
@@ -411,4 +411,4 @@ async function main() {
   console.log(`OK: validated ${files.length} plugin(s)${verifyRemoteFlag ? " (including remote assets)" : ""}.`);
 }
 
-main();
+await main();
